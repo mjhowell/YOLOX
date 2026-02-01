@@ -140,6 +140,11 @@ class Trainer:
         )
         model.to(self.device)
 
+        # Optional torch.compile for faster training
+        if getattr(self.exp, "use_torch_compile", False):
+            logger.info("Compiling model with torch.compile()...")
+            model = torch.compile(model)
+
         # solver related init
         self.optimizer = self.exp.get_optimizer(self.args.batch_size)
 
